@@ -1,7 +1,8 @@
 // Increment together with core.js and the module/stylesheet URLs in index.html.
 const RELEASE = '2026.5';
 const CACHE = `christmas-shell-${RELEASE}`;
-const FILES = ['index.html', 'style.css', 'app.js', 'core.js', 'audio.js', 'content.json', 'stories.js', 'sample.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'puzzle.svg', 'manifest.webmanifest', 'games/index.js', 'games/engine.js', 'games/adventures.js', 'games/arcade.js', 'games/workshop.js', 'games/workshop-art.js'];
+// Keep the existing cache so previously played games remain available offline.
+const FILES = ['index.html', 'privacy.html', 'privacy.css', 'style.css', 'app.js', 'core.js', 'audio.js', 'content.json', 'stories.js', 'sample.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'puzzle.svg', 'manifest.webmanifest', 'games/index.js', 'games/engine.js', 'games/adventures.js', 'games/arcade.js', 'games/workshop.js', 'games/workshop-art.js'];
 const versioned = path => /\.(?:js|css|json)$/.test(path) ? `${path}?v=${RELEASE}` : path;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => Promise.all(
@@ -23,7 +24,8 @@ self.addEventListener('fetch', event => {
   const base = new URL('./', self.location.href);
   if (event.request.method !== 'GET' || url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return;
   const relative = url.pathname.slice(base.pathname.length);
-  const navigation = (relative === '' || relative === 'index.html') && event.request.mode === 'navigate';
+  const page = relative === '' ? 'index.html' : relative;
+  const navigation = event.request.mode === 'navigate' && ['index.html', 'privacy.html'].includes(page);
   if (!navigation && !FILES.includes(relative)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
@@ -33,7 +35,7 @@ self.addEventListener('fetch', event => {
       response = await fetch(event.request, { cache: 'no-store' });
     } catch {
       const stored = await cache.match(event.request);
-      return stored || (navigation ? await cache.match('index.html') : null) || Response.error();
+      return stored || (navigation ? await cache.match(page) : null) || Response.error();
     }
     if (response.ok) {
       // Await writes so a worker shutdown cannot drop an offline game module.
