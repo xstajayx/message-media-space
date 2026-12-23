@@ -343,6 +343,20 @@
 
     <div class="item">
       <div class="left">
+        <div class="ico">🗺️</div>
+        <div class="label">
+          <b>Little Family Trails</b>
+          <span>Pretend family journeys, ages 5+</span>
+        </div>
+      </div>
+      <div>
+        <button class="btn2" onclick="location.href='./little-family-trails/'">Open</button>
+        <button class="btn" onclick="shareFamilyTrails()">Share</button>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="left">
         <div class="ico">🧾</div>
         <div class="label">
           <b>Steal a Brainrot Database</b>
@@ -575,6 +589,12 @@ async function shareLink(url, kind){
   }catch(e){
     prompt("Copy link:", safeUrl);
   }
+}
+
+async function shareFamilyTrails(){
+  const url = resolveShareUrl('./little-family-trails/');
+  if(navigator.share){try{await navigator.share({title:'Little Family Trails',text:'A playful pretend family map game',url});return;}catch(e){if(e.name==='AbortError')return;}}
+  try{await navigator.clipboard.writeText(url);alert('Link copied ✅');}catch(e){prompt('Copy link:',url);}
 }
 
 /* ===== Trending score capture =====
