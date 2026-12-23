@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#ffffff"><title>Little Family Trails</title><meta name="description" content="Watch friendly characters explore a pretend neighbourhood."><link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><div class="logo">✦<span></span></div><div><h1>Little Family Trails</h1><small id="mapName">Willowbrook · Pretend map</small></div></div><div class="top-controls"><button id="settings" class="icon-btn" aria-label="Grown-up settings">⚙</button><button id="sound" aria-label="Turn sound on" title="Sound" class="icon-btn">🔇</button><button id="pause" class="icon-btn" aria-label="Pause journeys" title="Pause journeys">Ⅱ</button></div></header>
+<main>
+<section class="map" id="map" aria-label="Interactive pretend neighbourhood map">
+<canvas id="world" aria-hidden="true"></canvas><div id="googleMap" hidden></div><div id="effects" aria-hidden="true"></div>
+<div id="routes"></div><div id="placePins" hidden></div><div id="pins"></div><div id="edgeHints" aria-label="People who need help"></div>
+<div class="map-top"><div class="live"><span></span> <strong id="liveText">Everyone's exploring</strong></div><div class="clock"><span id="dayIcon">☀️</span> <span id="time">9:24 AM</span></div></div>
+<div class="map-tools"><button id="mapStyle" aria-label="Enable real street map" title="Map style">🗺</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="fit" aria-label="Show everyone" title="Show everyone">⌂</button></div>
+<div class="map-bottom"><div id="editMapControls" hidden><button id="showRoute" type="button" aria-label="Show journey" title="Show journey">🗺</button></div><div id="placementHelp" hidden role="status"><strong id="placementText"></strong><button id="cancelPlacement" type="button">Cancel</button></div><div id="quickPlay" hidden aria-label="Play with selected character"></div><button id="unfollow" hidden aria-label="Stop following" title="Stop following">👁</button><div class="toast" id="toast" role="status" aria-live="polite" hidden></div><span class="map-note">Pretend locations · No GPS</span></div><div class="credits-strip"><span id="vectorCredit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a></span><div id="routeCredit" hidden><a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">OSRM · FOSSGIS</a> · <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Fix the map</a></div></div>
+</section>
+<aside>
+<div class="panel-heading"><h2>My family</h2><div id="rewardCount" aria-label="Stars earned">⭐ 0</div><button id="shopToggle" class="all-btn coin-btn" aria-label="Open coin shop">🪙 0</button><button id="helpNext" class="all-btn help-btn" aria-label="Find someone who needs help">👋</button><button id="all" class="all-btn" aria-label="Show everyone">👥</button></div>
+<div class="people" id="people"></div>
+<div id="activityPrompt" hidden aria-label="Picture checklist"></div>
+<section class="destination-panel" id="destPanel">
+<div id="selectedInfo" class="selected-info" aria-live="polite"></div><div id="activity" hidden></div><div id="transportPanel" hidden aria-label="Choose how to travel"></div><div id="journeyPanel" hidden aria-label="Journey progress"></div><div id="shopPanel" hidden aria-label="Unlock rewards with earned coins"></div>
+<div class="destinations" id="destinations"></div><div class="play-panel" id="playPanel" hidden><div id="playActions" class="actions"></div></div>
+</section>
+</aside>
+</main>
+<dialog id="settingsDialog">
+<form id="settingsForm">
+<div class="settings-heading"><h2>Grown-up settings</h2><button type="button" id="closeSettings" aria-label="Close settings">✕</button></div>
+<p>Personalise the pretend family. Use pretend names. Names and custom map locations last for this play session.</p>
+<label class="family-size-label" for="familySize">Family size (Santa is extra)</label><select id="familySize" name="familySize"><option value="1">1 person</option><option value="2">2 people</option><option value="3">3 people</option><option value="4">4 people</option><option value="5">5 people</option><option value="6">6 people</option><option value="7">7 people</option><option value="8">8 people</option></select><div id="nameFields"></div><p id="photoStatus" role="status"></p><p>Choose from the free illustrated faces. The public edition does not accept personal photos.</p><h3>Favourite places</h3><p>Enable the real map, then choose a place and tap its new location.</p><div id="placeFields"></div><h3>Starting positions</h3><p>Choose a person, then tap the map to place them instantly.</p><div id="startFields"></div><button type="button" class="settings-action secondary" id="resetGame">Restart game and clear rewards</button>
+<h3>Travel</h3><p>Walking is free. Unlock vehicles in the coin shop and choose a favourite; bus, taxi and fuel use game coins. Shared vehicles become free again when they arrive. No real money.</p><h3>Free real map</h3><p>Real streets from OpenFreeMap and OpenStreetMap. If the real map cannot load, play on the built-in pretend map. No account, API key or GPS. Simulated transport uses a shared road path; it is not a walking, bus or driving directions service. Routes use roads loaded in your browser when possible. If no road is available, a dotted pretend shortcut lets the journey finish. No external routing requests are made in this public edition. Map providers receive map tile requests, not family names or faces. Use pretend locations, not private home addresses.</p><p>Map credits: <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/">Fix the map</a>.</p><div id="mapStatus" role="status"></div>
+<button type="button" class="settings-action" id="activateMaps">Open free real map</button>
+<button type="button" class="settings-action secondary" id="offlineMaps">Use pretend map</button>
+<button type="submit" class="settings-action">Save family</button>
+</form></dialog>
+<script src="portraits.js"></script><script src="road-graph.js"></script><script src="free-map.js"></script><script src="game.js"></script><script src="app.js"></script>
+</body></html>
